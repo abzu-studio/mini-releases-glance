@@ -1,4 +1,18 @@
+<div align="center">
+
 # glance
+
+**Now playing, notifications and AI agent sessions as floating cards.**<br>
+The live activities of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-glance?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-glance/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/glance)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-glance/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 Agent OS live activities: floating cards for what is playing, desktop
 notifications and what each AI agent session is doing. Drag them anywhere;
@@ -12,7 +26,7 @@ come back when it isn't.
 glance is the session's notification server (`org.freedesktop.Notifications`,
 spec 1.2; it replaces dunst). A notification shows as a card for 6 seconds
 (or the time the app asks for; critical ones stay), then waits in the
-**notification center**: Super+N, the bell in [rail](../rail), or
+**notification center**: Super+N, the bell in [rail](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/rail), or
 `glance center` opens and closes it. The center lists every notification,
 newest first (the last 50, kept in memory), with **Clear all**; the mouse
 wheel scrolls it.
@@ -88,7 +102,7 @@ JSON on stdin.
 ## How it works
 
 One single-threaded process, started by Hyprland, blocked in `poll(2)`. It
-reuses [pair](../pair)'s hand-written D-Bus client (no zbus, no
+reuses [pair](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/pair)'s hand-written D-Bus client (no zbus, no
 libdbus, no async runtime) on both buses, and draws into a shared-memory
 buffer with the same tiny SDF renderer as the other Agent OS panels.
 
@@ -152,3 +166,23 @@ card leaves when a window goes fullscreen, a player that starts during
 fullscreen shows nothing, and the card returns after). Not yet exercised
 with a real pointer: hover, clicking the buttons, and dragging (including
 whether Hyprland's layer animation makes the drag lag).
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-glance/releases/latest/download
+curl -fLO $u/glance-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
+tar xf glance-x86_64.tar.gz && install -Dm755 -t ~/.local/bin glance/glance
+```
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/glance`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/glance), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
